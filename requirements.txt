@@ -3,4 +3,4 @@ openpyxl==3.1.5
 pandas==3.0.6
 Pillow==12.3.0
 plotly==7.1.0
-streamlit==1.58.0
+streamlit==1.56.0
