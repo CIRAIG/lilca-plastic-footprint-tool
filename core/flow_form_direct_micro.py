@@ -141,7 +141,7 @@ def render_direct_micro_form(module_key):
                                                     help=tooltip_text_stages)
             
 
-        with st.expander(":material/image: Display a diagram of emission compartments", type="compact"):
+        with st.expander(":material/image: Display a diagram of emission compartments"):
                         # Define link section in the user's guide
             link_env_compartment = "https://ciraig.github.io/lilca-plastic-footprint-guide/03_applying-cfs-in-lca.html#environmental-compartment"
             st.markdown(f"You can also consult the [Environmental compartment]({link_env_compartment}) section of the user guide for the recommended alignment between PFN release compartments and those defined for MarILCA’s CFs.")
