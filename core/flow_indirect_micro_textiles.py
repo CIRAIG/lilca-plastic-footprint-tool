@@ -118,8 +118,7 @@ def render_textiles_macro_to_micro_form(module_key):
                 step=0.01,
                 format=f"%.{precision_mass}f",
                 help=f"Enter the polymer mass in {mass_units_polymer.lower()} ({mass_units}).")
-        # Define first row: default shape and size based on product type    
-        product_type, particle_shape, particle_size = default_shape_size_based_on_product(module_key)
+
 
         with st.container(border=True):
             st.subheader("**:material/factory: Microfiber leakage during the production stage**")
@@ -139,7 +138,7 @@ def render_textiles_macro_to_micro_form(module_key):
                 lose_rate_prod  = st.number_input(
                     "Loss rate per wash (mg/kg)",
                     value= TEXTILES_LOSS_RATE_USE[level_lr_textiles], 
-                    step=0.01,
+                    min_value =0.0,
                     help="Pre-filled from the **loss rate level** as defined by the PFN -- "
                         "edit directly if you have more recent or polymer-specific data.",
                     key=f"macro_lose_rate_prod_{module_key}{level_lr_textiles}"
@@ -439,7 +438,8 @@ def render_textiles_macro_to_micro_form(module_key):
 
             st.caption(f"Microplastics released from weathered macroplastic : {round(weathering_mp_release_factor, 2)} (kg microplastic/kg macroplastic)")
                 
-
+        # Define first row: default shape and size based on product type    
+        product_type, particle_shape, particle_size = default_shape_size_based_on_product(module_key)
 
         with st.form(f"add_flow_{module_key}_macro_to_micro", clear_on_submit=True, border=False):
         
