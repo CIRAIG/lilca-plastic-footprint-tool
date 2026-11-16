@@ -121,7 +121,16 @@ st.plotly_chart(fig_lci, width='stretch')
 # Display the underlying data of the above chart
 with st.expander(":material/table_view: Show underlying aggregated data"):
     st.markdown(title_lci)
-    st.dataframe(plot_lci_df, width="stretch")
+    st.dataframe(plot_lci_df,
+                 width="stretch",
+                 column_config={
+            "micro_mass_kg": st.column_config.NumberColumn(
+                "micro_mass_kg",
+                format="%.2e",
+                help=f"Mass of microplastics (kg)",
+            ),
+        },
+                 )
     st.download_button(
         "Download CSV",
         plot_lci_df.to_csv(index=False),
@@ -291,7 +300,15 @@ st.plotly_chart(fig_lcia, width='stretch')
 
 with st.expander(":material/table_view: Underlying aggregated data"):
     st.markdown(title_lcia)
-    st.dataframe(plot_lcia_df, width="stretch")
+    st.dataframe(plot_lcia_df, 
+                 width="stretch",
+                 column_config={
+                     "impact_score": st.column_config.NumberColumn(
+                         "impact_score",
+                         format="%.2e",
+                         help=f"Potential impact ({unit_lcia})",
+            ),
+        },)
     st.download_button(
         "Download CSV",
         plot_lcia_df.to_csv(index=False),

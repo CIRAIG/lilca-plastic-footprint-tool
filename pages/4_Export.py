@@ -198,7 +198,39 @@ else:
     df_export, file_stem = lci_df, file_stem_lci
 
 PREVIEW_ROWS = 5
-st.dataframe(df_export.head(PREVIEW_ROWS), width="stretch")
+st.dataframe(df_export.head(PREVIEW_ROWS), 
+             width="stretch",
+             column_config={
+            "micro_mass_kg": st.column_config.NumberColumn(
+                "micro_mass_kg",
+                format="%.2e",
+                help=f"Mass of microplastics (kg)",
+            ),
+            "cf_value": st.column_config.NumberColumn(
+            "cf_value",
+            format="%.2e"
+            ),
+            "cf_ll_95": st.column_config.NumberColumn(
+            "cf_ll_95",
+            format="%.2e"
+            ),
+            "cf_ul_95": st.column_config.NumberColumn(
+            "cf_ul_95",
+            format="%.2e"
+            ),
+            "impact_score": st.column_config.NumberColumn(
+            "impact_score",
+            format="%.2e"
+            ),
+            "impact_score_ll_95": st.column_config.NumberColumn(
+            "impact_score_ll_95",
+            format="%.2e"
+            ),
+            "impact_score_ul_95": st.column_config.NumberColumn(
+            "impact_score_ul_95",
+            format="%.2e"
+            ),
+        },)
 st.caption(f"Preview of the first {min(PREVIEW_ROWS, len(df_export))} of {len(df_export)} rows. "
            "The downloads contain all rows.")
 
