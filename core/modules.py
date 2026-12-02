@@ -10,7 +10,7 @@ LCI engine all agree on what a "module" is.
 PFN_MODULES = {
     "agriculture": {
         "label": "Agriculture", "icon": "agriculture",
-        "lci_ready": False, "situations": ["direct_micro"],
+        "lci_ready": True, "situations": ["macro_to_micro", "direct_micro"],
     },
     "textiles": {
         "label": "Textiles and apparel", "icon": "laundry",
@@ -18,7 +18,7 @@ PFN_MODULES = {
     },
     "fishing_gear": {
         "label": "Fishing and gear", "icon": "phishing",
-        "lci_ready": False, "situations": ["macro_to_micro", "direct_micro"],
+        "lci_ready": True, "situations": ["macro_to_micro", "direct_micro"],
     },
     "packaging": {
         "label": "Packaging", "icon": "shopping_bag",
@@ -36,7 +36,7 @@ PFN_MODULES = {
 
 # Life cycle stages that are accounted for in each PFN module
 LIFE_CYCLE_STAGES_MODULES = {
-    "agriculture": ["Use", "End-of-life"],
+    "agriculture": ["End-of-life"],
     "textiles": ["Production", "Use", "End-of-life"],
     "fishing_gear": ["End-of-life"],
     "packaging" : ["End-of-life"],

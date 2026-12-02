@@ -26,7 +26,7 @@ from core.flow_macro_micro_common_elements import (
     input_stage_polymer_mass)
 
 # Define a function to render the form to compute microplastic emissions from packaging.
-def render_packaging_macro_to_micro_form(module_key):
+def render_agriculture_macro_to_micro_form(module_key):
     """
     Packaging situation 1: macroplastic mass -> mismanaged waste index ->
     residual-value-dependent release rates (ocean, land) -> fragmentation
