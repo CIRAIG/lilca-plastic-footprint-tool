@@ -95,7 +95,7 @@ def render_packaging_macro_to_micro_form(module_key):
                 f":material/scale: Mass of polymer ({mass_units}) *",
                 min_value=0.0,
                 value=1.0,
-                step=0.01,
+                step=0.001,
                 format=f"%.{precision_mass}f",
                 key=f"mass_input_{module_key}_{mass_units_polymer}",
                 help=f"Enter the polymer mass in {mass_units_polymer.lower()} ({mass_units}).")
