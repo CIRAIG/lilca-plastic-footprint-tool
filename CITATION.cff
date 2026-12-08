@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "LiLCA (Litter Impacts in LCA) Plastic Footprint Tool"
+version: "1.0.0"
+date-released: "2026-12-07"
+license: GPL-3.0-only
+url: "https://lilca-plastic-footprint-tool.streamlit.app/"
+repository-code: "https://github.com/CIRAIG/lilca-plastic-footprint-tool"
+authors:
+  - name: "CIRAIG"
+    website: "https://ciraig.org/"
+abstract: >-
+  Companion tool to the LiLCA (Litter Impacts in LCA) Plastic Footprint Guide.
+  It calculates the plastic footprint of a product or system: the life cycle
+  inventory of plastic litter entering the environment (polymer type, particle
+  size and shape), estimated following the Plastic Footprint Network (PFN)
+  guidelines, and its potential impacts on ecosystem quality using the
+  characterization factors developed within the MarILCA initiative.
+keywords:
+  - life cycle assessment
+  - LCA
+  - plastic footprint
+  - microplastics
+  - MarILCA
+  - Plastic Footprint Network

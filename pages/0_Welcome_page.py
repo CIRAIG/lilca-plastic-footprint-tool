@@ -1,6 +1,7 @@
 import streamlit as st
 from PIL import Image
 from core.modules import PFN_MODULES
+from core.citation import CITATION_APA, CITATION_BIBTEX, CITATION_RIS
 
 # -----------------------------------------------------------------------------
 # Title
@@ -39,6 +40,7 @@ SECTIONS = {
     "scope": ("radar", "Scope"),
     "modules": ("deployed_code", "Application modules"),
     "guide": ("book_ribbon", "LiLCA Plastic Footprint Guide"),
+    "cite": ("format_quote", "How to cite"),
     "acknowledgements": ("volunteer_activism", "Acknowledgements"),
     "contact": ("contact_mail", "Contact"),
 }
@@ -71,7 +73,6 @@ affiliated with the **International Reference Centre for Life Cycle Assessment a
 
 * Anne-Marie Boulay [:material/badge:](https://ciraig.org/index.php/team/anne-marie-boulay/)
 * Nadim Saadi [:material/badge:](https://ciraig.org/index.php/team/nadim-saadi/)
-* Luc Dauge [:material/badge:](https://ciraig.org/index.php/team/luc-dauge/)
 * Jérôme Lavoie [:material/badge:](https://ciraig.org/index.php/team/jerome-lavoie/)
 * Ivan Viveros Santos [:material/badge:](https://ciraig.org/index.php/team/ivan-viveros-santos/)
 
@@ -195,6 +196,49 @@ was made possible through the [generous support](https://www.polymtl.ca/carrefou
 of [Builders Vision Philanthropy](https://www.buildersvision.com/) to the Plastocene research initiative, 
 led by CIRAIG at Polytechnique Montréal.
 """, text_alignment="justify"
+)
+
+
+#------------------------------------------------------------------------------
+# Citation
+#------------------------------------------------------------------------------
+section_header("cite")
+
+st.markdown(
+    "If you use this application in your work, please cite it as follows. "
+    "Results depend on the version of the tool, so please report the version used.",
+    text_alignment="justify",
+)
+
+st.markdown("**APA**")
+st.code(CITATION_APA, language=None, wrap_lines=True)
+
+st.markdown("**BibTeX**")
+st.code(CITATION_BIBTEX, language="bibtex")
+
+col_bib, col_ris = st.columns(2)
+with col_bib:
+    st.download_button(
+        "Download BibTeX (.bib)",
+        data=CITATION_BIBTEX.encode("utf-8"),
+        file_name="lilca_plastic_footprint_tool.bib",
+        mime="application/x-bibtex",
+        icon=":material/download:",
+        key="dl_citation_bib",
+    )
+with col_ris:
+    st.download_button(
+        "Download RIS (.ris)",
+        data=CITATION_RIS.encode("utf-8"),
+        file_name="lilca_plastic_footprint_tool.ris",
+        mime="application/x-research-info-systems",
+        icon=":material/download:",
+        key="dl_citation_ris",
+    )
+
+st.caption(
+    "To import into Zotero, use *File → Import…* or drag the downloaded file "
+    "into your library. The RIS file is recognized as a *Computer Program*."
 )
 
 # -----------------------------------------------------------------------------
