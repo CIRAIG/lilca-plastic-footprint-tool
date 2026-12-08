@@ -97,18 +97,19 @@ flows = study["flows"][module_key]
 if not flows:
     st.info("No flows added yet for this module.")
 else:
+    st.info("You can now navigate to the :material/bar_chart: **Results** section to visualize microplastic emissions and their associated potential impacts on ecosystem quality.")
     for i, flow in enumerate(flows):
         cols = st.columns([5, 1])
         situation_tag = " :material/conversion_path:" if flow.get("situation") == "macro_to_micro" else ":material/grain:"
         if situation_tag == ":material/grain:":
             cols[0].write(
-                f"{situation_tag} **{flow['polymer']}** -- {flow['micro_mass_kg']:.4g} kg, {flow['country']}, "
+                f"{situation_tag} {flow['product_name']} | **{flow['polymer']}** -- {flow['micro_mass_kg']:.2e} kg, {flow['country']}, "
                 f"{flow['life_cycle_stage']}, {flow['emission_compartment']}, "
                 f"{flow['shape']} / {flow['size']} μm"
             )
         else:
             cols[0].write(
-                f"{situation_tag} **{flow['polymer']}** -- {flow['micro_mass_kg']:.4g} kg, {flow['country']}, "
+                f"{situation_tag} {flow['product_name']} | **{flow['polymer']}** -- {flow['micro_mass_kg']:.2e} kg, {flow['country']}, "
                 f"{flow['life_cycle_stage']}, {flow['emission_compartment']}, "
                 f"{flow['shape']} / {flow['size']} μm"
             )

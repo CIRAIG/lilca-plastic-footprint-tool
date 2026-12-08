@@ -106,6 +106,19 @@ if submitted:
             f"Study '{normalized_name}' created and set as current."
         )
 
+# -----------------------------------------------------------------------------
+# Next step
+# -----------------------------------------------------------------------------
+
+if st.session_state.studies and st.session_state.current_study_id is not None:
+    current_study = st.session_state.studies[st.session_state.current_study_id]
+
+    st.info(
+        f"**Study '{current_study['study_name']}' is ready.** "
+        "Now you can move to the :material/input: **Module flows** section to enter your flows.",
+        icon=":material/check_circle:",
+    )
+
 
 # -----------------------------------------------------------------------------
 # Existing studies

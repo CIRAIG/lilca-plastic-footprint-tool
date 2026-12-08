@@ -230,7 +230,7 @@ with ind_col3:
         key = f"impact_method_{impact_indicator_level}_{temporal_representation}")
 
 if impact_indicator_level == "Midpoint":
-    st.caption("The midpoint CFs are labeled here as **IMPACT World+**; however, they are also applicable to **GLAM** and **EF**.")
+    st.caption("The midpoint CFs are labeled here as **PEBBLE**; however, they are also applicable to **IMPACT World+**, **GLAM** and **EF**.")
 
 lcia_col1, lcia_col2, lcia_col3 = st.columns(3)
 

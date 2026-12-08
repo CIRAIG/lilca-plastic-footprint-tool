@@ -214,9 +214,6 @@ def render_packaging_macro_to_micro_form(module_key):
             fifth_row_col1, fifth_row_col2, fifth_row_col3 = st.columns(3)
 
             # Fragmentation rates in ocean and land
-            #frag_r_ocean_default = FRAGMENTATION_RATES[(polymer_category, PFN_FRAGMENTATION_COMPARTMENTS['Ocean'])]
-
-            #frag_r_land_default = FRAGMENTATION_RATES[(polymer_category, PFN_FRAGMENTATION_COMPARTMENTS['Land'])]
 
             # Determine the polymer category
             polymer_ = polymer if polymer in ['PP', 'PS'] else 'Average'
@@ -264,7 +261,7 @@ def render_packaging_macro_to_micro_form(module_key):
                 pass
 
         # Define last row: default shape and size based on product type    
-        product_type, particle_shape, particle_size = default_shape_size_based_on_product(module_key)
+        product_type, particle_shape, particle_size = default_shape_size_based_on_product(module_key, thickness_packaging)
 
         with st.form(f"add_flow_{module_key}_macro_to_micro", clear_on_submit=True, border=False):
             submitted = st.form_submit_button("Add flow", type="primary")

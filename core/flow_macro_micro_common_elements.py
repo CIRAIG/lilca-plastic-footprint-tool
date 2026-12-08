@@ -59,7 +59,7 @@ def select_mass_unit(
     return mass_units_polymer, mass_units, precision_mass, conv_fact_to_std_unit
 
 # Define UI widgets to handle default shapes and sizes based on product type.
-def default_shape_size_based_on_product(module_key):
+def default_shape_size_based_on_product(module_key, thickness_param=None):
 
     st.subheader("**Particle shape and size selection**",
                 help="Select a product type to generate initial recommendations for particle shape and size. These values can be adjusted manually.")
@@ -106,20 +106,28 @@ def default_shape_size_based_on_product(module_key):
         )
 
     with first_row_col3:
-        # Determine the suggested default size based on the selected shape
-        if module_key != "transport_tires":
+        # Determine the suggested default size
+        if thickness_param is not None:
+            suggested_size = thickness_param
+        elif module_key != "transport_tires":
             suggested_size = DEFAULT_SIZE_SHAPE_MAP[particle_shape]
         else:
             suggested_size = DEFAULT_SIZE_SHAPE_TRWP_MAP[particle_shape]
 
+        size_key = f"macro_particle_size_{module_key}_{particle_shape}"
+
+        # Override the widget value when thickness_param is provided
+        if thickness_param is not None:
+            st.session_state[size_key] = thickness_param
+        elif size_key not in st.session_state:
+            st.session_state[size_key] = suggested_size
 
         particle_size = st.selectbox(
-            ":material/straighten: Initial particle thickness/diameter (μm) *", AVAILABLE_SIZES,
-            index=AVAILABLE_SIZES.index(suggested_size),
+            ":material/straighten: Initial particle thickness/diameter (μm) *",
+            AVAILABLE_SIZES,
             help=f"Suggested microplastic initial particle thickness/diameter for **{particle_shape.lower()}**: **{suggested_size} μm** -- override if needed.",
-            key=f"macro_particle_size_{module_key}_{particle_shape}",
+            key=size_key,
         )
-
     return product_type, particle_shape, particle_size
 
 #======================================================================
