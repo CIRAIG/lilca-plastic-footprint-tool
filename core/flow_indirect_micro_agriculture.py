@@ -100,9 +100,6 @@ def render_agriculture_macro_to_micro_form(module_key):
                 key=f"mass_input_{module_key}_{mass_units_polymer}",
                 help=f"Enter the polymer mass in {mass_units_polymer.lower()} ({mass_units}).")
         
-        # Define first row: default shape and size based on product type    
-        product_type, particle_shape, particle_size = default_shape_size_based_on_product(module_key)
-
         with st.container(border=True):
             # Hard-coded life cycle stage
             life_cycle_stage = "End-of-life"
@@ -238,7 +235,10 @@ def render_agriculture_macro_to_micro_form(module_key):
             with fifth_row_col3:
                 # Select the mass unit
                 pass
-
+        
+        # Define last row: default shape and size based on product type    
+        product_type, particle_shape, particle_size = default_shape_size_based_on_product(module_key)
+        
         with st.form(f"add_flow_{module_key}_macro_to_micro", clear_on_submit=True, border=False):
             submitted = st.form_submit_button("Add flow", type="primary")
 

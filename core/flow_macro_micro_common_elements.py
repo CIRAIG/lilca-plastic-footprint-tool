@@ -10,7 +10,7 @@ from core.modules import (
     LIFE_CYCLE_STAGES, LIFE_CYCLE_STAGES_MODULES)
 
 from core.data_marilca import(
-    PRODUCT_TYPES, PRODUCT_TYPES_SHAPE_MAP, PARTICLE_SHAPES, 
+    PRODUCT_TYPES, PRODUCT_TYPES_PACKAGING, PRODUCT_TYPES_AGRICULTURE, PRODUCT_TYPES_FISHING_GEAR, PRODUCT_TYPES_TEXTILES, PRODUCT_TYPES_TRANSPORT_TIRES, PRODUCT_TYPES_WASTE, PRODUCT_TYPES_SHAPE_MAP, PARTICLE_SHAPES, 
     DEFAULT_SIZE_SHAPE_MAP, DEFAULT_SIZE_SHAPE_TRWP_MAP, AVAILABLE_SIZES, PFN_MODULES_PRODUCT_TYPE, POLYMERS,
     POLYMERS_SHORTNAME, POLYMERS_MAP,
     PFN_MODULES_MAIN_POLYMER
@@ -66,10 +66,25 @@ def default_shape_size_based_on_product(module_key):
     # Product type determines the suggested shape, and the default size is based on that shape.
     first_row_col1, first_row_col2, first_row_col3 = st.columns(3)
     with first_row_col1:
+        if module_key == "packaging":
+            PRODUCT_TYPES = PRODUCT_TYPES_PACKAGING
+        elif module_key == 'agriculture':
+            PRODUCT_TYPES = PRODUCT_TYPES_AGRICULTURE
+        elif module_key == 'fishing_gear':
+            PRODUCT_TYPES = PRODUCT_TYPES_FISHING_GEAR
+        elif module_key == 'textiles':
+            PRODUCT_TYPES = PRODUCT_TYPES_TEXTILES
+        elif module_key == 'transport_tires':
+            PRODUCT_TYPES = PRODUCT_TYPES_TRANSPORT_TIRES
+        elif module_key == 'waste':
+            PRODUCT_TYPES = PRODUCT_TYPES_WASTE
+        else:
+            PRODUCT_TYPES = PRODUCT_TYPES
+
         product_type = st.selectbox(
             ":material/package: Product type", PRODUCT_TYPES,
             index=PRODUCT_TYPES.index(PFN_MODULES_PRODUCT_TYPE[module_key]),
-            help="Used to suggest a default microplastic shape -- override it if you have "
+            help="Used to suggest a default initial particle shape -- override it if you have "
                 "better information for this specific product.",
             key=f"macro_product_type_{module_key}",
         )
@@ -84,9 +99,9 @@ def default_shape_size_based_on_product(module_key):
             PARTICLE_SHAPES_LIST =  list(DEFAULT_SIZE_SHAPE_TRWP_MAP.keys())
 
         particle_shape = st.selectbox(
-            ":material/circle: Particle shape *", PARTICLE_SHAPES_LIST,
+            ":material/circle: Initial particle shape *", PARTICLE_SHAPES_LIST,
             index=PARTICLE_SHAPES_LIST.index(suggested_shape),
-            help=f"Suggested microplastic shape for *{product_type.lower()}*: **{suggested_shape.lower()}** -- override if needed.",
+            help=f"Suggested microplastic initial particle shape for *{product_type.lower()}*: **{suggested_shape.lower()}** -- override if needed.",
             key=f"macro_particle_shape_{module_key}_{product_type}",
         )
 
@@ -99,9 +114,9 @@ def default_shape_size_based_on_product(module_key):
 
 
         particle_size = st.selectbox(
-            ":material/straighten: Particle size (μm) *", AVAILABLE_SIZES,
+            ":material/straighten: Initial particle thickness/diameter (μm) *", AVAILABLE_SIZES,
             index=AVAILABLE_SIZES.index(suggested_size),
-            help=f"Suggested microplastic size for **{particle_shape.lower()}**: **{suggested_size} μm** -- override if needed.",
+            help=f"Suggested microplastic initial particle thickness/diameter for **{particle_shape.lower()}**: **{suggested_size} μm** -- override if needed.",
             key=f"macro_particle_size_{module_key}_{particle_shape}",
         )
 

@@ -83,6 +83,8 @@ PFN_FRAGMENTATION_COMPARTMENTS = {
     'Freshwater': 'Water surface', 
 }
 
+FRAGMENTATION_RATES_PLASTICFADE = pd.read_parquet('./data/processed/plasticfade_frag_rate.parquet')
+
 
 #==================================================================
 # 🟢 Shape
@@ -95,6 +97,24 @@ PRODUCT_TYPES_SHAPE_MAP = (
     .to_dict())
 
 PRODUCT_TYPES = sorted(PRODUCT_TYPES_SHAPE_MAP.keys())
+
+# Manual definition of available products for packaging
+PRODUCT_TYPES_PACKAGING = ['Wrappings, bags, and other film-like materials', 'Foam and microbeads', 'Unspecified, unknown, default']
+
+# Manual definition of available products for agriculture
+PRODUCT_TYPES_AGRICULTURE = ['Wrappings, bags, and other film-like materials', 'Foam and microbeads', 'Unspecified, unknown, default']
+
+# Manual definition of available products for fishing gear
+PRODUCT_TYPES_FISHING_GEAR = ['Textiles, ropes, and other fiber-containing MAPs', 'Unspecified, unknown, default']
+
+# Manual definition of available products for textiles
+PRODUCT_TYPES_TEXTILES = ['Textiles, ropes, and other fiber-containing MAPs', 'Unspecified, unknown, default']
+
+# Manual definition of available products for transport_tires
+PRODUCT_TYPES_TRANSPORT_TIRES = ['TRWP', 'Unspecified, unknown, default']
+
+# Manual definition of available products for waste
+PRODUCT_TYPES_WASTE = ['Unspecified, unknown, default', 'Wrappings, bags, and other film-like materials', 'Textiles, ropes, and other fiber-containing MAPs', 'Foam and microbeads']
 
 # Product type listed in priority for each PFN module -
 # Used to set default product type, the user can select other product type

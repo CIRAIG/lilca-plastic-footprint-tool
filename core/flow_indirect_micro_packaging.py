@@ -11,7 +11,7 @@ from core.data_general import MASS_UNITS_POLYMER
 
 from core.data_marilca import(
     FRAGMENTATION_RATES, PFN_FRAGMENTATION_COMPARTMENTS, PFN_MARILCA_COMPARTMENTS,
-    POLYMERS_SHORTNAME, PFN_MODULES_MAIN_POLYMER, POLYMERS_MAP)
+    POLYMERS_SHORTNAME, PFN_MODULES_MAIN_POLYMER, POLYMERS_MAP, FRAGMENTATION_RATES_PLASTICFADE)
 
 from core.data_pfn import (
     MW_INDEX, MW_INDEX_AVG_WORLD, RESIDUAL_VALUE_RELEASE_RATES, PACKAGING_SIZES, RESIDUAL_VALUES,
@@ -54,6 +54,12 @@ def render_packaging_macro_to_micro_form(module_key):
                 ),
                 key=product_name_key,
             )
+
+        with c_product2:
+            thickness_packaging = st.selectbox("Packaging thickness (μm)",
+                                             FRAGMENTATION_RATES_PLASTICFADE['thickness_microm'].unique(),
+                                             help = 'Select the packaging thickness (μm). Choose the value closest to the actual thickness of the packaging.',
+                                             key=f"thickness_packaging_{module_key}")
         # Outside the form: product type drives the shape suggestion, and
         # (together with country) drives the MWI default -- both need to
         # react live to a change, which forms don't allow mid-form.
@@ -100,9 +106,6 @@ def render_packaging_macro_to_micro_form(module_key):
                 key=f"mass_input_{module_key}_{mass_units_polymer}",
                 help=f"Enter the polymer mass in {mass_units_polymer.lower()} ({mass_units}).")
         
-        # Define first row: default shape and size based on product type    
-        product_type, particle_shape, particle_size = default_shape_size_based_on_product(module_key)
-
         with st.container(border=True):
             # Hard-coded life cycle stage
             life_cycle_stage = "End-of-life"
@@ -132,7 +135,7 @@ def render_packaging_macro_to_micro_form(module_key):
                 pass
 
             # Define third row
-            # Release rates to water surface (ocean) and natural soil (land)
+            # Release rates to water surface (ocean) and natural soil (land)            
             rr_ocean_default = RESIDUAL_VALUE_RELEASE_RATES[('Ocean', packaging_size, residual_value)]
             rr_land_default = RESIDUAL_VALUE_RELEASE_RATES[('Land', packaging_size, residual_value)]
 
@@ -211,33 +214,57 @@ def render_packaging_macro_to_micro_form(module_key):
             fifth_row_col1, fifth_row_col2, fifth_row_col3 = st.columns(3)
 
             # Fragmentation rates in ocean and land
-            frag_r_ocean_default = FRAGMENTATION_RATES[(polymer_category, PFN_FRAGMENTATION_COMPARTMENTS['Ocean'])]
+            #frag_r_ocean_default = FRAGMENTATION_RATES[(polymer_category, PFN_FRAGMENTATION_COMPARTMENTS['Ocean'])]
 
-            frag_r_land_default = FRAGMENTATION_RATES[(polymer_category, PFN_FRAGMENTATION_COMPARTMENTS['Land'])]
+            #frag_r_land_default = FRAGMENTATION_RATES[(polymer_category, PFN_FRAGMENTATION_COMPARTMENTS['Land'])]
 
+            # Determine the polymer category
+            polymer_ = polymer if polymer in ['PP', 'PS'] else 'Average'
+
+            # Retrieve the fragmentation rate for ocean water surface
+            frag_r_ocean_default = FRAGMENTATION_RATES_PLASTICFADE.loc[
+                (FRAGMENTATION_RATES_PLASTICFADE['compartment'] == 'Water surface') &
+                (FRAGMENTATION_RATES_PLASTICFADE['size_class'] == packaging_size) &
+                (FRAGMENTATION_RATES_PLASTICFADE['thickness_microm'] == thickness_packaging) &
+                (FRAGMENTATION_RATES_PLASTICFADE['polymer'] == polymer_),
+                'fragmentation_rate'
+            ].iloc[0]
+            
+            frag_r_land_default = FRAGMENTATION_RATES_PLASTICFADE.loc[
+                (FRAGMENTATION_RATES_PLASTICFADE['compartment'] == 'Topsoil') &
+                (FRAGMENTATION_RATES_PLASTICFADE['size_class'] == packaging_size) &
+                (FRAGMENTATION_RATES_PLASTICFADE['thickness_microm'] == thickness_packaging) &
+                (FRAGMENTATION_RATES_PLASTICFADE['polymer'] == polymer_),
+                'fragmentation_rate'
+            ].iloc[0]
+            
+            
             with fifth_row_col1:
-                ## Fragmentation rates - Ocean
                 frag_r_ocean = st.number_input(
-                    ":material/grain: :material/water: Fragmentation rate (ocean)", min_value=0.00, max_value=1.00,
-                    value=frag_r_ocean_default, step=0.01,
-                    help="Pre-filled based on the selected *packaging polymer type*. -- "
-                        "Edit directly if you have more recent or polymer-specific data.",
-                    key=f"macro_frag_r_ocean_{module_key}_{polymer_category}",
+                    ":material/grain: :material/water: Fragmentation rate (ocean)",
+                    min_value=0.0, max_value=1.0,
+                    value=float(frag_r_ocean_default), step=0.001, format="%.2e",
+                    help="Pre-filled from the selected *packaging size*, *thickness* and *polymer* -- "
+                        "edit directly if you have more recent or polymer-specific data.",
+                    key=f"macro_frag_r_ocean_{module_key}_{frag_r_ocean_default}",
                 )
 
             with fifth_row_col2:
-                ## Fragmentation rates - Land
                 frag_r_land = st.number_input(
-                    ":material/grain: :material/grass: Fragmentation rate (land)", min_value=0.00, max_value=1.00,
-                    value=frag_r_land_default, step=0.01,
-                    help="Pre-filled based on the selected *packaging polymer type*. -- "
-                        "Edit directly if you have more recent or polymer-specific data.",
-                    key=f"macro_frag_r_land_{module_key}_{polymer_category}",
+                    ":material/grain: :material/grass: Fragmentation rate (land)",
+                    min_value=0.0, max_value=1.0,
+                    value=float(frag_r_land_default), step=0.001, format="%.2e",
+                    help="Pre-filled from the selected *packaging size*, *thickness* and *polymer* -- "
+                        "edit directly if you have more recent or polymer-specific data.",
+                    key=f"macro_frag_r_land_{module_key}_{frag_r_land_default}",
                 )
 
             with fifth_row_col3:
                 # Select the mass unit
                 pass
+
+        # Define last row: default shape and size based on product type    
+        product_type, particle_shape, particle_size = default_shape_size_based_on_product(module_key)
 
         with st.form(f"add_flow_{module_key}_macro_to_micro", clear_on_submit=True, border=False):
             submitted = st.form_submit_button("Add flow", type="primary")
